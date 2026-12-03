@@ -1,0 +1,11 @@
+{
+	"folders": [
+		{
+			"name": "Node.js",
+			"path": "."
+		}
+	],
+	"settings": {
+		"js/ts.experimental.useTsgo": false
+	}
+}
