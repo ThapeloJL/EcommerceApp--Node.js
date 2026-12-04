@@ -1,58 +1,46 @@
 import { createClient } from "redis";
 import { getEnvironmentVariables } from "../environments/environment";
 
-const client = createClient({
-  // url : "redis://127.0.0.1:6379",
-  // username: getEnvironmentVariables().redis.username,
-  // password: getEnvironmentVariables().redis.password,
-  socket: {
-    host: getEnvironmentVariables().redis.host,
-    port: getEnvironmentVariables().redis.port,
-  },
-});
+let client: ReturnType<typeof createClient>;
 
 export class Redis {
-  static connectToRedis() {
-    //this.client.on("error", (err) => console.log("Redis Client Error", err));
-    client
-      .connect()
-      .then(() => {
-        console.log("connected to Redis");
-      })
-      .catch((e) => {
-        throw e;
-      });
+  private static getClient(): ReturnType<typeof createClient> {
+    if (!client) {
+      throw new Error(
+        "Redis client has not been initialized. Call connectToRedis() first.",
+      );
+    }
+
+    return client;
+  }
+
+  static async connectToRedis(): Promise<void> {
+    client = createClient({ url: getEnvironmentVariables().redis_url });
+    client.on("error", (err) =>
+      console.error("Redis Client Error:", err.message),
+    );
+    await client.connect();
+    console.log("connected to Redis");
   }
 
   static async setValue(
     key: string,
     value: string,
-    expires_at?: any,
-  ): Promise<any> {
-    try {
-      let options: any = {};
-      if (expires_at) {
-        options = {
-          EX: expires_at,
-        };
-      }
+    expiresInSeconds?: number,
+  ): Promise<void> {
+    const redisClient = this.getClient();
+    if (expiresInSeconds === undefined) {
+      await redisClient.set(key, value);
+    } else {
+      await redisClient.set(key, value, { EX: expiresInSeconds });
+    }
+  }
 
-      await client.set(key, value, options);
-      return;
-    } catch (e) {
-      console.log(e);
-      throw "Server not connected! Please Try Again";
-    }
+  static async getValue(key: string): Promise<string | null> {
+    return this.getClient().get(key);
   }
-  static async getValue(key: string) {
-    try {
-      const value = await client.get(key);
-      return value;
-    } catch (e) {
-        throw ("Server Error.Not Connected To Server")
-    }
-  }
-  static async delKey(key: string) {
-    await client.del(key);
+
+  static async delKey(key: string): Promise<void> {
+    await this.getClient().del(key);
   }
 }

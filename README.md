@@ -74,10 +74,7 @@ JWT_REFRESH_SECRET_KEY_DEV=your-development-refresh-secret
 GMAIL_USER=your-email@gmail.com
 GMAIL_APP_PASSWORD=your-gmail-app-password
 
-LOCAL_REDIS_USERNAME=your-local-redis-username
-LOCAL_REDIS_PASSWORD=your-local-redis-password
-LOCAL_REDIS_HOST=127.0.0.1
-LOCAL_REDIS_PORT=6379
+REDIS_URL=redis://127.0.0.1:6379
 ```
 
 For production, use the production environment variable names:
@@ -88,10 +85,7 @@ NODE_ENV=production
 JWT_SECRET_KEY_PROD=your-production-jwt-secret
 JWT_REFRESH_SECRET_KEY_PROD=your-production-refresh-secret
 
-SERVER_REDIS_USERNAME=your-redis-username
-SERVER_REDIS_PASSWORD=your-redis-password
-SERVER_REDIS_HOST=your-redis-host
-SERVER_REDIS_PORT=6379
+REDIS_URL=your-managed-redis-connection-url
 ```
 
 The database URI and Gmail variables are shared by both environments.
