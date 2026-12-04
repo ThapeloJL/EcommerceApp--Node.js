@@ -16,10 +16,8 @@ import { Redis } from "./utils/Redis";
 
 export class Server {
   public app: express.Application = express();
-  public readonly redisReady: Promise<void>;
 
   constructor() {
-    this.redisReady = this.connectRedis();
     this.setConfigs();
     this.setRoutes();
     this.error404Handler();
@@ -28,6 +26,7 @@ export class Server {
 
   setConfigs() {
     this.connectMongoDB();
+    this.connectRedis()
     this.configureBodyParser();
     this.allowCors()
     
@@ -50,11 +49,9 @@ export class Server {
       });
   }
 
-  connectRedis(): Promise<void> {
-    return Redis.connectToRedis().catch((e) => {
-      console.error("Failed to connect to Redis", e);
-      process.exit(1);
-    });
+  connectRedis(){
+    Redis.connectToRedis()
+    
   }
 
   configureBodyParser() {

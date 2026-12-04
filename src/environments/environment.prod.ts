@@ -9,6 +9,11 @@ export const ProdEnvironment: Environment = {
     user: process.env.GMAIL_USER as string,
     pass: process.env.GMAIL_APP_PASSWORD as string,
   },
-  redis_url: process.env.REDIS_URL as string,
+  redis:{
+      username : process.env.SERVER_REDIS_USERNAME as string,
+      password : process.env.SERVER_REDIS_PASSWORD as string,
+      host : process.env.SERVER_REDIS_HOST as string,
+      port : Number(process.env.SERVER_REDIS_PORT),
+    }
   
 };
