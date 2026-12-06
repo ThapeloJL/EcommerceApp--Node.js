@@ -1,69 +1,58 @@
 import { Request, Response, NextFunction } from "express";
-import Restaurant from "../models/Restaurant";
+import Store from "../models/Store";
 import { utils } from "../utils/utils";
 import User from "../models/User";
 import Category from "../models/Category";
 
-export class restaurantController {
-  static async addRestaurants(req: Request, res: Response, next: NextFunction) {
-    const path = (req as any).file.path;
-    const restaurant = req.body;
+export class storeController {
+  static async addStores(req: Request, res: Response, next: NextFunction) {
+   // const path = (req as any).file.path;
+    const store = req.body;
     try {
-      //create restaurant user
-      const hash = await utils.encryptPassword(req.body.password);
+      //create store user
+      const hash = await utils.encryptPassword(store.password);
       const verification_token = utils.generateVerificationToken(6);
       const data = {
-        name: restaurant.name,
-        email: restaurant.email,
+        name: store.name,
+        email:store.email,
         verification_token,
         verification_token_time: Date.now() + new utils().max_token_time,
-        mobile: restaurant.mobile,
+        mobile: store.mobile,
         password: hash,
-        type: "restaurant",
+        type: "store",
         status: "active",
       };
+      
       let user = await new User(data).save();
 
-      //create restaurant
-      let restaurant_data: any = {
-        name: restaurant.res_name,
-        // short_name: restaurant.short_name,
-        location: JSON.parse(restaurant.location),
-        address: restaurant.address,
-        openTime: restaurant.openTime,
-        closeTime: restaurant.closeTime,
-        status: restaurant.status,
-        cuisines: JSON.parse(restaurant.cuisines),
-        price: parseInt(restaurant.price),
-        delivery_time: parseInt(restaurant.delivery_time),
-        city_id: restaurant.city_id,
+      //create store
+      let store_data: any = {
+        name: store.store_name,
+        location: JSON.parse(store.location),
+        address: store.address,
+        status: store.status,
+        city_id: store.city_id,
         user_id: user._id,
-        cover: path,
+        //  openTime: store.openTime,
+      // closeTime: store.closeTime,
+
       };
-
-      if (restaurant.description)
-        restaurant_data = {
-          ...restaurant_data,
-          description: restaurant.description,
+      if(store.openTime) store_data = {...store_data, openTime : store.openTime }
+      if(store.closeTime) store_data = {...store_data, closeTime : store.closeTime }
+      if(req.file) store_data = {...store_data , cover : req.file.path }
+      if (store.description)
+        store_data = {
+          ...store_data,
+          description: store.description,
         };
-      const restaurantDoc = await new Restaurant(restaurant_data).save();
-
-      //create categories
-      const categoriesData = JSON.parse(restaurant.categories).map((x: any) => {
-        return {
-          name: x,
-          restaurant_id: restaurantDoc._id,
-        };
-      });
-      const category = Category.insertMany(categoriesData);
-
-      res.send(restaurantDoc);
+      const storeDoc = await new Store(store_data).save();
+      res.send(storeDoc);
     } catch (e) {
       next(e);
     }
   }
 
-  static async getNearbyRestaurants(
+  static async getNearbystores(
     req: Request,
     res: Response,
     next: NextFunction,
@@ -77,7 +66,7 @@ export class restaurantController {
     const prevPage: number | null = currentPage == 1 ? null : currentPage - 1;
     let nextPage: number | null = currentPage + 1;
     try {
-      const restaurants_doc_count = await Restaurant.countDocuments({
+      const stores_doc_count = await Store.countDocuments({
         status: "active",
         location: {
           $geoWithin: {
@@ -89,27 +78,27 @@ export class restaurantController {
         },
       });
       //send empty array if no document on filter query exists
-      if (!restaurants_doc_count) {
+      if (!stores_doc_count) {
         res.json({
-          restaurants: [],
+          stores: [],
           perPage,
           currentPage,
           prevPage,
           nextPage: null,
           totalPages: 0,
-          // totalRecords : restaurants_doc_count
+          // totalRecords : stores_doc_count
         });
       }
-      const totalPages = Math.ceil(restaurants_doc_count / perPage);
+      const totalPages = Math.ceil(stores_doc_count / perPage);
       if (totalPages == 0 || totalPages == currentPage) {
         nextPage = null;
       }
       if (totalPages < currentPage) {
         //throw new Error("No More Addresses available")
-        throw "No More Restaurants Available";
+        throw "No More stores Available";
       }
 
-      const restaurants = await Restaurant.find({
+      const stores = await Store.find({
         status: "active",
         location: {
           // $nearSphere: {
@@ -133,23 +122,23 @@ export class restaurantController {
         .skip(perPage * currentPage - perPage)
         .limit(perPage);
 
-      // res.send(restaurants);
+      // res.send(stores);
 
       res.json({
-        restaurants,
+        stores,
         perPage,
         currentPage,
         prevPage,
         nextPage,
         totalPages,
-        // totalRecords : restaurants_doc_count
+        // totalRecords : stores_doc_count
       });
     } catch (e) {
       next(e);
     }
   }
 
-  static async searchNearbyRestaurants(
+  static async searchstores(
     req: Request,
     res: Response,
     next: NextFunction,
@@ -164,7 +153,7 @@ export class restaurantController {
     const prevPage: number | null = currentPage == 1 ? null : currentPage - 1;
     let nextPage: number | null = currentPage + 1;
     try {
-      const restaurants_doc_count = await Restaurant.countDocuments({
+      const stores_doc_count = await Store.countDocuments({
         status: "active",
         name: { $regex: name, $options: "i" },
         location: {
@@ -186,26 +175,26 @@ export class restaurantController {
           },
         },
       });
-      if (!restaurants_doc_count) {
+      if (!stores_doc_count) {
         res.json({
-          restaurants: [],
+          stores: [],
           perPage,
           currentPage,
           prevPage,
           nextPage: null,
           totalPages: 0,
-          // totalRecords : restaurants_doc_count
+          // totalRecords : stores_doc_count
         });
       }
-      const totalPages = Math.ceil(restaurants_doc_count / perPage);
+      const totalPages = Math.ceil(stores_doc_count / perPage);
       if (totalPages == 0 || totalPages == currentPage) {
         nextPage = null;
       }
       if (totalPages < currentPage) {
         //throw new Error("No More Addresses available")
-        throw "No More Restaurants Available";
+        throw "No More stores Available";
       }
-      const restaurants = await Restaurant.find({
+      const stores = await Store.find({
         status: "active",
         name: { $regex: name, $options: "i" },
         location: {
@@ -221,26 +210,26 @@ export class restaurantController {
         .limit(perPage);
 
       res.json({
-        restaurants,
+        stores,
         perPage,
         currentPage,
         prevPage,
         nextPage,
         totalPages,
-        // totalRecords : restaurants_doc_count
+        // totalRecords : stores_doc_count
       });
     } catch (e) {
       next(e);
     }
   }
 
-  static async getRestaurants(req: Request, res: Response, next: NextFunction) {
+  static async getStores(req: Request, res: Response, next: NextFunction) {
     try {
-      const restaurants = await Restaurant.find({
+      const stores = await Store.find({
         status: "active",
       });
 
-      res.send(restaurants);
+      res.send(stores);
     } catch (e) {
       next(e);
     }
@@ -249,7 +238,7 @@ export class restaurantController {
 
 // const banners = await Banner.find({ status: true });
 // res.json({
-//   restaurants,
+//   stores,
 //   banners,
 // });
 

@@ -2,6 +2,7 @@ import { Router } from "express";
 import { globalMiddlewares } from "../middlewares/globalMiddleWares";
 import { categoryController } from "../controllers/categoryController";
 import { categoryValidators } from "../validators/categoryValidators";
+import { utils } from "../utils/utils";
 
 
 class categoryRouter {
@@ -18,15 +19,15 @@ class categoryRouter {
 
   getRoutes() {
     this.router.get(
-          "/getCategories/:restaurantId",
+          "/getCategories",
           globalMiddlewares.auth,
-          categoryController.getCategoriesByRestaurant,
+          categoryController.getCategories,
           
         );
   }
 
   postRoutes() {
-    
+    this.router.post("/create",globalMiddlewares.auth , globalMiddlewares.adminRole, new utils().Multer.single("categoryImages"),categoryValidators.addCategory(), globalMiddlewares.checkError, categoryController.addCategory)
   }
 
   patchRoutes() {}

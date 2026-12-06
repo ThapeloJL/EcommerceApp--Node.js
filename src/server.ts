@@ -6,12 +6,13 @@ import cors from "cors"
 import { HttpError } from "./errors/HttpError";
 import bannerRouter from "./routers/bannerRouter";
 import cityRouter from "./routers/cityRouter";
-import restaurantRouter from "./routers/restaurantRouter";
+import storeRouter from "./routers/storeRouter";
 import categoryRouter from "./routers/categoryRouter";
 import itemRouter from "./routers/itemRouter";
 import addressRouter from "./routers/addressRouter";
 import orderRouter from "./routers/orderRouter";
 import { Redis } from "./utils/Redis";
+import subCategoryRouter from "./routers/subCategoryRouter";
 
 
 export class Server {
@@ -64,8 +65,9 @@ export class Server {
     this.app.use("/src/uploads", express.static('src/uploads'));
     this.app.use("/api/banner", bannerRouter);
     this.app.use("/api/city", cityRouter);
-    this.app.use("/api/restaurant", restaurantRouter);
+    this.app.use("/api/store", storeRouter);
     this.app.use("/api/category", categoryRouter);
+    this.app.use("/api/subcategory", subCategoryRouter);
     this.app.use("/api/item", itemRouter);
     this.app.use("/api/address", addressRouter);
     this.app.use("/api/order", orderRouter);

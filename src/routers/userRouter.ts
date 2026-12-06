@@ -18,6 +18,18 @@ class userRouter {
 
   getRoutes() {
     this.router.get(
+      "/register/phone",
+      userValidators.registerUserViaPhone(),
+      globalMiddlewares.checkError,
+      userController.registerUserViaPhone,
+    );
+    this.router.get(
+      "/otp/login",
+      userValidators.otpLogin(),
+      globalMiddlewares.checkError,
+      userController.otpLogin,
+    );
+    this.router.get(
       "/send/verification/email",
       globalMiddlewares.auth,
       userController.verifyUserForResendEmail,
@@ -97,6 +109,13 @@ class userRouter {
       userValidators.verifyUserProfile(),
       globalMiddlewares.checkError,
       userController.updateUserProfile,
+    );
+    this.router.patch(
+      "/update/customerProfile",
+      globalMiddlewares.auth,
+      userValidators.verifyCustomerProfile(),
+      globalMiddlewares.checkError,
+      userController.updateCustomerProfile,
     );
   }
   putRoutes() {

@@ -4,10 +4,42 @@ import { HttpError } from "../errors/HttpError";
 import { profile } from "node:console";
 
 export class userValidators {
+  static registerUserViaPhone() {
+    return [
+      query("mobile", "Mobile Number Is required")
+        .isString()
+        .custom((mobile, { req }) => {
+          return User.findOne({
+            mobile: mobile,
+            type : "user"
+          })
+            .then((user) => {
+              if (user) {
+                req.user = user;
+                // req.register = true;
+                // throw "User Already Exists";
+              } else {
+                return true;
+              }
+            })
+            .catch((e) => {
+              throw new Error(e);
+            });
+        }),
+     
+    ];
+  }
+  static otpLogin() {
+    return [
+      query("mobile", "Mobile Number Is required")
+        .isString(),
+      query("otp", "OTP Is Required").isNumeric()
+     
+    ];
+  }
   static signup() {
     return [
       body("name", "Name is required").isString(),
-
       body("email", "Email is required")
         .isEmail()
         .custom((email, { req }) => {
@@ -17,7 +49,7 @@ export class userValidators {
           })
             .then((user) => {
               if (user) {
-                throw "User does not exits";
+                throw "User Already Exists";
               } else {
                 return true;
               }
@@ -41,6 +73,36 @@ export class userValidators {
         "verification_token",
         "Email verification token is required",
       ).isNumeric(),
+    ];
+  }
+  static verifyCustomerProfile() {
+    return [
+      body("name", "Name Is Required").isString(),
+      body("email", "Email is required")
+        .isEmail()
+        .custom(async (email: any, { req }) => {
+          if (req.user.email == email) {
+            throw new HttpError(500, "Please Enter New Email For User Profile");
+          }
+          return User.findOne({
+            email: email,
+            type: "user"
+          })
+            .then((user) => {
+              if (user) {
+                throw new HttpError(
+                  401,
+                  "A User Entered Email Already,Exist Please Provide A Unique Email Id",
+                );
+              } else {
+                return true;
+              }
+            })
+            .catch((e) => {
+              throw new Error(e);
+            });
+        }),
+      // body("password", "password is required").isAlphanumeric(),
     ];
   }
 
@@ -224,15 +286,17 @@ export class userValidators {
   //   ]
   // }
 
-  static userProfilePic(){
+  static userProfilePic() {
     return [
-      body('profileImages' ,"Profile Images Is Required").custom((profileImage, {req})=>{
-        if(req.file){
-          return true;
-        }else{
-          throw("Profile Pic Is Not Uploaded")
-        }
-      })
-    ]
+      body("profileImages", "Profile Images Is Required").custom(
+        (profileImage, { req }) => {
+          if (req.file) {
+            return true;
+          } else {
+            throw "Profile Pic Is Not Uploaded";
+          }
+        },
+      ),
+    ];
   }
 }

@@ -3,7 +3,7 @@ import "dotenv/config";
 import { Server } from './server';
 
 let server = new Server().app
-const port = process.env.PORT || 3000;
+const port = process.env.PORT || 5000;
 process.env.TZ = "Africa/Johannesburg"
 
 server.listen(port, (error?: Error) => {

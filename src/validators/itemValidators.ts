@@ -1,5 +1,5 @@
 import { body, param, query, validationResult } from "express-validator";
-import Restaurant from "../models/Restaurant";
+import Restaurant from "../models/Store";
 import Category from "../models/Category";
 
 export class itemValidators {

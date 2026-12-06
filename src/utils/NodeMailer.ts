@@ -4,32 +4,35 @@ import "dotenv/config"
 
 export class NodeMailer {
   private static initiateTransport() {
-    const { user, pass } = getEnvironmentVariables().gmail_auth;
+    // const { user, pass } = getEnvironmentVariables().gmail_auth;
 
-    console.log("user:", JSON.stringify(user));
-    console.log("pass length:", pass?.length);
-    if (!user || !pass) {
-      throw new Error("Gmail credentials are missing. Check your .env file.");
-    }
+    // console.log("user:", JSON.stringify(user));
+    // console.log("pass length:", pass?.length);
+    // if (!user || !pass) {
+    //   throw new Error("Gmail credentials are missing. Check your .env file.");
+    // }
 
     return nodemailer.createTransport({
-      service: "gmail",
-      auth: { user, pass },
+      // service: "gmail",
+      // auth: { user, pass },
+      // auth : {
+      //   api_key : getEnvironmentVariables.sendgrind.api_key
+      // }
     });
   }
 
   static async sendMail(data: { to: string[]; subject: string; html: string }) {
-    const { user } = getEnvironmentVariables().gmail_auth;
+    // const { user } = getEnvironmentVariables().gmail_auth;
 
-    const info = await NodeMailer.initiateTransport().sendMail({
-      from: process.env.GMAIL_USER,
-      to: data.to,
-      subject: data.subject,
-      html: data.html,
-    });
+    // const info = await NodeMailer.initiateTransport().sendMail({
+    //   from: process.env.GMAIL_USER,
+    //   to: data.to,
+    //   subject: data.subject,
+    //   html: data.html,
+    // });
 
-    console.log("Mail result:", info.accepted, info.rejected, info.response);
-    return info;
+    // console.log("Mail result:", info.accepted, info.rejected, info.response);
+    // return info;
   }
 }
 //Mailersend

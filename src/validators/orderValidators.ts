@@ -1,6 +1,6 @@
 import { body, query, validationResult } from "express-validator";
 import User from "../models/User";
-import Restaurant from "../models/Restaurant";
+import Restaurant from "../models/Store";
 
 export class orderValidators {
     static placeOrder() {

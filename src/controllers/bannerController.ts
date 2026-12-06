@@ -14,9 +14,9 @@ export class bannerController{
             let data : any= {
                 banner: path,
             }
-            if(req.body.restaurant_id){
-                data = {...data , restaurant_id : req.body.restaurant_id}
-            }
+            // if(req.body.restaurant_id){
+            //     data = {...data , restaurant_id : req.body.restaurant_id}
+            // }
             const banner = await new Banner(data).save()
             res.send(banner)
         }catch(e){

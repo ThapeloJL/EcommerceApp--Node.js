@@ -1,18 +1,36 @@
 import { Request , Response,NextFunction } from "express";
 import Category from "../models/Category";
+import { AnyAaaaRecord } from "node:dns";
 
 
 
 export class categoryController{
 
-    static async getCategoriesByRestaurant(req : Request , res : Response , next : NextFunction){
+    static async getCategories(req : Request , res : Response , next : NextFunction){
         try{
-            const restaurant_id = req.params.restaurantId
-            const categories = await Category.find({restaurant_id : restaurant_id} ,{__v: 0 })
+            
+            const categories = await Category.find({} ,{__v: 0 })
             //.populate("restaurant_id").exec()
             res.send(categories)
         }catch(e){
             next(e)
         }
     }
+    static async addCategory(req : Request , res : Response , next : NextFunction){
+            const name = req.body.name;
+            const status = req.body.status;
+            // const path = req.file?.path;
+            try{
+            
+                let data : any= {
+                    name, 
+                    status,                  
+                }
+                if(req.file) data = {...data ,photo : req.file.path}
+                const category = await new Category(data).save()
+                res.send(category)
+            }catch(e){
+                next(e)
+            }
+        }
 }

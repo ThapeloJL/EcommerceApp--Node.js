@@ -1,8 +1,9 @@
 import { Router } from "express";
 import { globalMiddlewares } from "../middlewares/globalMiddleWares";
 import { utils } from "../utils/utils";
-import { restaurantController } from "../controllers/restaurantController";
-import { restaurantValidators } from "../validators/restaurantValidators";
+import { storeController } from "../controllers/storeController";
+import { storeValidators } from "../validators/storeValidators";
+
 
 class cityRouter {
   public router: Router;
@@ -18,24 +19,26 @@ class cityRouter {
 
   getRoutes() {
     this.router.get(
-      "/getRestaurants",
+      "/getstores",
       globalMiddlewares.auth,
       globalMiddlewares.adminRole,
-      restaurantController.getRestaurants,
+      storeController.getStores,
+    );
+    
+    this.router.get(
+      "/searchstores",
+      globalMiddlewares.auth,
+      globalMiddlewares.adminRole,
+      storeValidators.searchstores(),
+      globalMiddlewares.checkError,
+      storeController.searchstores,
     );
     this.router.get(
-      "/nearbyRestaurants",
+      "/getAllStores",
       globalMiddlewares.auth,
-      restaurantValidators.getNearbyRestaurants(),
+      globalMiddlewares.adminRole,
       globalMiddlewares.checkError,
-      restaurantController.getNearbyRestaurants,
-    );
-    this.router.get(
-      "/searchNearbyRestaurants",
-      globalMiddlewares.auth,
-      restaurantValidators.searchNearbyRestaurants(),
-      globalMiddlewares.checkError,
-      restaurantController.searchNearbyRestaurants,
+      storeController.getStores,
     );
   }
 
@@ -44,10 +47,10 @@ class cityRouter {
       "/create",
       globalMiddlewares.auth,
       globalMiddlewares.adminRole,
-      new utils().Multer.single("restaurantImages"),
-      restaurantValidators.addRestaurant(),
+      new utils().Multer.single("storeImages"),
+      storeValidators.addstore(),
       globalMiddlewares.checkError,
-      restaurantController.addRestaurants,
+      storeController.addStores,
     );
   }
 

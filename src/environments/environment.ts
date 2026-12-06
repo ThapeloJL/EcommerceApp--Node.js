@@ -2,10 +2,10 @@ export interface Environment{
     db_uri : string,
     jwt_secret_key : string,
     jwt_refresh_secret_key: string,
-    gmail_auth:{
-      user : string,
-      pass : string,
-    }
+    // gmail_auth:{
+    //   user : string,
+    //   pass : string,
+    // }
     redis:{
       username?: string,
       password? : string,
@@ -34,10 +34,10 @@ export function getEnvironmentVariables() {
     db_uri: requiredVariable("DB_URI"),
     jwt_secret_key: requiredVariable(jwtSecretKey),
     jwt_refresh_secret_key : requiredVariable(jwtRefreshSecretKey),
-    gmail_auth: {
-      user: requiredVariable("GMAIL_USER"),
-      pass: requiredVariable("GMAIL_APP_PASSWORD"),
-    },
+    // gmail_auth: {
+    //   user: requiredVariable("GMAIL_USER"),
+    //   pass: requiredVariable("GMAIL_APP_PASSWORD"),
+    // },
     redis:{
       username : requiredVariable(redisUsername),
       password : requiredVariable(redisPassword),
