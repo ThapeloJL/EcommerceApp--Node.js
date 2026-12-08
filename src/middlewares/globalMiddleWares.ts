@@ -43,6 +43,16 @@ export class globalMiddlewares {
     }
     next();
   }
+  static adminStoreRole(req: Request, res: Response, next: NextFunction) {
+    const user = (req as any).user;
+    if (user?.type == "admin" || user?.type == "store") {
+      next()
+     
+    }else{
+        next(new HttpError(403, "You Are An Unauthorised User."));
+    }
+   
+  }
 
   static async decodeRefreshToken(req: Request, res: Response, next: NextFunction) {
     const refreshToken = req.body?.refreshToken;

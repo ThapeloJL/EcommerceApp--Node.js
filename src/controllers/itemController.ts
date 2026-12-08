@@ -1,21 +1,21 @@
 import { Request, Response, NextFunction } from "express";
 import Item from "../models/Item";
-import Category from "../models/Category";
+
 
 export class itemController {
   static async addItems(req: Request, res: Response, next: NextFunction) {
     const itemData = req.body;
-    const path = (req as any).file.path;
+      const files = req.files as Express.Multer.File[] | undefined;
     try {
       //create Item
       let item_data: any = {
         name: itemData.name,
         status: itemData.status,
         price: parseInt(itemData.price),
-        veg: itemData.veg,
+        
         category_id: itemData.category_id,
-        restaurant_id: itemData.restaurant_id,
-        cover: path,
+        store_id: itemData.store_id,
+       // cover: path,
       };
 
       if (itemData.description)
@@ -23,6 +23,44 @@ export class itemController {
           ...item_data,
           description: itemData.description,
         };
+        if (itemData.sub_category_id)
+        item_data = {
+          ...item_data,
+          sub_category_id: itemData.sub_category_id,
+        };
+        if (itemData.specifications)
+        item_data = {
+          ...item_data,
+          specifications: itemData.specifications,
+        };
+        if (itemData.sku)
+        item_data = {
+          ...item_data,
+          sku: itemData.sku,
+        };
+        if (itemData.stock_unit)
+        item_data = {
+          ...item_data,
+          stock_unit: itemData.stock_unit,
+        };
+        if (itemData.price)
+        item_data = {
+          ...item_data,
+          price: itemData.price,
+        };
+        if (itemData.variations)
+        item_data = {
+          ...item_data,
+          variations: itemData.variations,
+        };
+        if(files){
+          let images : any= [];
+          images = files.map((x:any) => x.path);
+          item_data = {
+          ...item_data,
+          images,
+        };
+        }
       const ItemDoc = await new Item(item_data).save();
       res.send(ItemDoc);
     } catch (e) {
@@ -30,20 +68,23 @@ export class itemController {
     }
   }
 
-  static async getMenu(req: Request, res: Response, next: NextFunction) {
-    const restaurant = (req as any).restaurant;
-    // const res_id = req.params.restaurantId;
-    // const res_id = restaurant_id;
+  static async getProducts(req: Request, res: Response, next: NextFunction) {
+    
     try {
-      const categories = await Category.find({restaurant_id : restaurant._id} , {__v : 0});
-      const items = await Item.find({
+       const category_id = req.query.category_id;
+      const sub_category_id = req.query.sub_category_id;
+      let query : any= {
         status : true,
-        restaurant_id : restaurant._id
-      })
+        category_id,
+      }
+      if(sub_category_id){
+         query = {...query, sub_category_id : sub_category_id}
+      }
+      const products = await Item.find(
+       query
+      )
       res.json({
-        restaurant,
-        categories,
-        items,
+        products,
       })
     } catch (e) {
       next(e);

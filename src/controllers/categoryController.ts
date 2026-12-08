@@ -19,12 +19,14 @@ export class categoryController{
     static async addCategory(req : Request , res : Response , next : NextFunction){
             const name = req.body.name;
             const status = req.body.status;
+            // const store_id = req.body.store_id;
             // const path = req.file?.path;
             try{
             
                 let data : any= {
                     name, 
-                    status,                  
+                    status, 
+                    // store_id                 
                 }
                 if(req.file) data = {...data ,photo : req.file.path}
                 const category = await new Category(data).save()

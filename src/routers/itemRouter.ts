@@ -17,15 +17,15 @@ class itemRouter {
   }
 
   getRoutes() {
-    this.router.get("/menuItems/:restaurantId", globalMiddlewares.auth,itemValidators.getMenuItems(),globalMiddlewares.checkError,itemController.getMenu);
+    this.router.get("/fetchByCategory", globalMiddlewares.auth,itemValidators.getProductsByCategory(),globalMiddlewares.checkError,itemController.getProducts);
   }
 
   postRoutes() {
     this.router.post(
-      "/addItem",
+      "/create",
       globalMiddlewares.auth,
-      globalMiddlewares.adminRole,
-      new utils().Multer.single("itemImages"),
+      globalMiddlewares.adminStoreRole,
+      new utils().Multer.array("productImages" , 10),
       itemValidators.addItem(),
       globalMiddlewares.checkError,
       itemController.addItems,

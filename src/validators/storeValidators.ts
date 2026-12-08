@@ -27,7 +27,22 @@ export class storeValidators {
       body("store_name", "store Name Is Required").isString(),
       body("mobile", "A valid phone number is required")
         .isMobilePhone("any")
-        .isString(),
+        .isString().custom((mobile, { req }) => {
+          return User.findOne({
+            mobile: mobile,
+            type : "store"    
+          })
+            .then((user) => {
+              if (user) {
+                throw "User Already Exits";
+              } else {
+                return true;
+              }
+            })
+            .catch((e) => {
+              throw new Error(e);
+            });
+        }),
       body("password", "Password is required")
         .isAlphanumeric()
         .isLength({ min: 8, max: 12 })
@@ -55,5 +70,5 @@ export class storeValidators {
 
     ];
   }
-  
+
 }

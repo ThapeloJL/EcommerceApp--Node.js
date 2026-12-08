@@ -1,6 +1,6 @@
-import { Schema, model } from "mongoose";
+import mongoose, { Schema, model } from "mongoose";
 
-const citySchema = new Schema(
+const citySchema = new mongoose.Schema(
   {
     name: { type: String, required: true },
     status: { type: String, required: true , },

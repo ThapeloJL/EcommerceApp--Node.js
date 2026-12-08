@@ -13,6 +13,7 @@ import addressRouter from "./routers/addressRouter";
 import orderRouter from "./routers/orderRouter";
 import { Redis } from "./utils/Redis";
 import subCategoryRouter from "./routers/subCategoryRouter";
+import cartRouter from "./routers/cartRouter";
 
 
 export class Server {
@@ -68,9 +69,10 @@ export class Server {
     this.app.use("/api/store", storeRouter);
     this.app.use("/api/category", categoryRouter);
     this.app.use("/api/subcategory", subCategoryRouter);
-    this.app.use("/api/item", itemRouter);
+    this.app.use("/api/product", itemRouter);
     this.app.use("/api/address", addressRouter);
     this.app.use("/api/order", orderRouter);
+    this.app.use("/api/cart", cartRouter);
   }
 
   allowCors(){

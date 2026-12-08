@@ -1,6 +1,6 @@
 import mongoose, { Schema, model } from "mongoose";
 
-const storeSchema = new Schema(
+const storeSchema = new mongoose.Schema(
   {
     user_id: { type: mongoose.Types.ObjectId, ref : "users",required: true },
     city_id: { type: mongoose.Types.ObjectId, ref : "cities",required: true },

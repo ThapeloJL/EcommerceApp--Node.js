@@ -1,6 +1,6 @@
  import mongoose, { Schema, model } from "mongoose";
 
-const addressSchema = new Schema(
+const addressSchema = new mongoose.Schema(
   {
     
         user_id: {

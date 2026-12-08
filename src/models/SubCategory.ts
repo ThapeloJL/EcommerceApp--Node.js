@@ -1,6 +1,6 @@
 import mongoose, { Schema, model } from "mongoose";
 
-const subcategorySchema = new Schema(
+const subcategorySchema = new mongoose.Schema(
   {
     category_id: {
       type: mongoose.Types.ObjectId,

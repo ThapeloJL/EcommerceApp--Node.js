@@ -119,7 +119,7 @@ export class userValidators {
               if (user) {
                 //check role
                 const userType = String(user.type);
-                if (userType === "user" || userType === "admin") {
+                if (userType === "user" || userType === "admin" || userType === "store") {
                   req.user = user;
                   return true;
                 } else {

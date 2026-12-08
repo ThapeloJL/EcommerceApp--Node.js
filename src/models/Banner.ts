@@ -1,6 +1,6 @@
 import mongoose, { Schema, model } from "mongoose";
 
-const bannerSchema = new Schema(
+const bannerSchema = new mongoose.Schema(
   {
     banner: { type: String, required: true },
     // restaurant_id: { type: mongoose.Types.ObjectId, ref : "restaurants" },

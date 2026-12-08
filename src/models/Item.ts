@@ -46,4 +46,4 @@ const itemSchema = new mongoose.Schema(
   { timestamps: { createdAt: "created_at", updatedAt: "updated_at" } },
 );
 
-export default model("inventory", itemSchema)
+export default model("product", itemSchema)
